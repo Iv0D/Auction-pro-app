@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: auctionpro-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/auctions
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_BUYER_PASSWORD
+        generateValue: true
+      - key: DEMO_OPERATOR_PASSWORD
+        generateValue: true

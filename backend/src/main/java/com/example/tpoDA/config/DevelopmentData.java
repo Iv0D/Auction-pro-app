@@ -18,7 +18,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Component
-@Profile("local")
+@Profile({"local", "hosted-demo"})
 @RequiredArgsConstructor
 public class DevelopmentData implements ApplicationRunner {
 
