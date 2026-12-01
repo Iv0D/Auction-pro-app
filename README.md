@@ -6,11 +6,13 @@
 
 Plataforma de subastas experimental para explorar catálogos, publicar piezas y pujar en vivo desde Android o iOS (o Web). Incluye registro con aprobación, medios de pago, notificaciones, historial y un panel de operaciones para rematadores.
 
-## Despliegue de la demo en Render
+## Despliegue de la demo en Railway
 
-En Render, creá un Blueprint desde este repositorio. [`render.yaml`](render.yaml) define un servicio web gratuito, dos servicios privados de pago para la API y MySQL, y un disco persistente para la base.
+La [configuración de Railway](.railway/railway.ts) define la web, la API privada y MySQL con almacenamiento persistente. Vinculá la rama `railway-demo` a un proyecto nuevo de Railway con `railway link` y habilitá el acceso de Railway a este repositorio de GitHub.
 
-La demo incluye el catálogo de muestra y permite explorarlo sin iniciar sesión. Para probar las pujas y la administración, usá las cuentas `comprador@auctionpro.test` y `rematador@auctionpro.test` con las contraseñas generadas que figuran como `DEMO_BUYER_PASSWORD` y `DEMO_OPERATOR_PASSWORD` en el servicio de la API. En este despliegue, el registro y la recuperación de contraseñas están deshabilitados.
+En el entorno de Railway, creá las variables compartidas `JWT_SECRET`, `DEMO_BUYER_PASSWORD` y `DEMO_OPERATOR_PASSWORD`. Generá un valor distinto para cada una con `openssl rand -hex 32`. Desde la raíz del repositorio, instalá el SDK con `npm install --no-save --package-lock=false railway`, revisá el plan con `railway config plan` y aplicalo con `railway config apply`. Generá el dominio público con `railway domain --service web --port 8080`.
+
+El catálogo de muestra se puede explorar sin iniciar sesión. Para probar las pujas y la administración, usá las cuentas `comprador@auctionpro.test` y `rematador@auctionpro.test` con las contraseñas configuradas para la demo. En este despliegue, el registro y la recuperación de contraseñas están deshabilitados.
 
 ## Arranque rápido
 
