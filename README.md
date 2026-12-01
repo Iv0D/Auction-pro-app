@@ -4,13 +4,15 @@
 
 # AuctionPro
 
+**[Abrir demo en vivo](https://auctionpro-demo.onrender.com)** · Entrá en **Subastas → Sala de demostración** para explorar el catálogo.
+
 Plataforma de subastas experimental para explorar catálogos, publicar piezas y pujar en vivo desde Android o iOS (o Web). Incluye registro con aprobación, medios de pago, notificaciones, historial y un panel de operaciones para rematadores.
 
 ## Despliegue de la demo en Render
 
 [Crear la demo gratuita en Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FIv0D%2FAuction-pro-app%2Ftree%2Frender-free-demo)
 
-El Blueprint ejecuta la web y la API en un servicio gratuito con una base H2 en memoria. El catálogo de muestra vuelve a su estado inicial cuando el servicio se reinicia. Si el servicio está inactivo, la primera visita puede tardar mientras se inicia.
+El Blueprint ejecuta la web y la API en un servicio gratuito con una base H2 en memoria. El catálogo de muestra vuelve a su estado inicial cuando el servicio se reinicia. Si el servicio está inactivo, la primera visita puede tardar unos minutos mientras se inicia.
 
 El catálogo se puede explorar sin iniciar sesión. Para probar las pujas y la administración, usá las cuentas `comprador@auctionpro.test` y `rematador@auctionpro.test` con las contraseñas que genera Render en `DEMO_BUYER_PASSWORD` y `DEMO_OPERATOR_PASSWORD`. En este despliegue, el registro y la recuperación de contraseñas están deshabilitados.
 
