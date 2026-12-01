@@ -2,6 +2,7 @@ package com.example.tpoDA.security;
 
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -17,6 +18,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Value("${app.auth.registration-enabled:true}")
+    private boolean registrationEnabled;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -34,12 +38,17 @@ public class SecurityConfig {
                     writeError(response, 401, "Iniciá sesión para continuar"))
                 .accessDeniedHandler((request, response, error) ->
                     writeError(response, 403, "No tenés permiso para realizar esta acción")))
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/admin/**", "/auctions/*/items/*/close").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.GET, "/auctions/*/state").authenticated()
-                .requestMatchers("/auth/**", "/ws/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/auctions", "/auctions/**", "/photos/**").permitAll()
-                .anyRequest().authenticated())
+            .authorizeHttpRequests(auth -> {
+                if (!registrationEnabled) {
+                    auth.requestMatchers("/auth/login").permitAll()
+                        .requestMatchers("/auth/**").denyAll();
+                }
+                auth.requestMatchers("/admin/**", "/auctions/*/items/*/close").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/auctions/*/state").authenticated()
+                    .requestMatchers("/auth/**", "/ws/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/auctions", "/auctions/**", "/photos/**").permitAll()
+                    .anyRequest().authenticated();
+            })
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
     }

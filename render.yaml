@@ -1,0 +1,75 @@
+services:
+  - type: pserv
+    name: auctionpro-demo-db
+    runtime: image
+    image:
+      url: docker.io/library/mysql:8.4
+    region: oregon
+    plan: starter
+    disk:
+      name: mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 1
+    envVars:
+      - key: MYSQL_DATABASE
+        value: auctionpro
+      - key: MYSQL_USER
+        value: auctionpro
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: MYSQL_RANDOM_ROOT_PASSWORD
+        value: "yes"
+
+  - type: pserv
+    name: auctionpro-demo-api
+    runtime: docker
+    rootDir: backend
+    region: oregon
+    plan: starter
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m"
+      - key: SERVER_FORWARD_HEADERS_STRATEGY
+        value: framework
+      - key: SPRING_PROFILES_ACTIVE
+        value: local
+      - key: SPRING_DATASOURCE_HIKARI_INITIALIZATION_FAIL_TIMEOUT
+        value: "60000"
+      - key: DEMO_DATA
+        value: "true"
+      - key: REGISTRATION_ENABLED
+        value: "false"
+      - key: DEMO_BUYER_PASSWORD
+        generateValue: true
+      - key: DEMO_OPERATOR_PASSWORD
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromService:
+          type: pserv
+          name: auctionpro-demo-db
+          property: host
+      - key: DB_PASSWORD
+        fromService:
+          type: pserv
+          name: auctionpro-demo-db
+          envVarKey: MYSQL_PASSWORD
+
+  - type: web
+    name: auctionpro-demo
+    runtime: docker
+    rootDir: frontend
+    region: oregon
+    plan: free
+    healthCheckPath: /api/auctions
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: BACKEND_ADDRESS
+        fromService:
+          type: pserv
+          name: auctionpro-demo-api
+          property: hostport

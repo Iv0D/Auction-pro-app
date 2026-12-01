@@ -6,6 +6,12 @@
 
 Plataforma de subastas experimental para explorar catálogos, publicar piezas y pujar en vivo desde Android o iOS (o Web). Incluye registro con aprobación, medios de pago, notificaciones, historial y un panel de operaciones para rematadores.
 
+## Despliegue de la demo en Render
+
+En Render, creá un Blueprint desde este repositorio. [`render.yaml`](render.yaml) define un servicio web gratuito, dos servicios privados de pago para la API y MySQL, y un disco persistente para la base.
+
+La demo incluye el catálogo de muestra y permite explorarlo sin iniciar sesión. Para probar las pujas y la administración, usá las cuentas `comprador@auctionpro.test` y `rematador@auctionpro.test` con las contraseñas generadas que figuran como `DEMO_BUYER_PASSWORD` y `DEMO_OPERATOR_PASSWORD` en el servicio de la API. En este despliegue, el registro y la recuperación de contraseñas están deshabilitados.
+
 ## Arranque rápido
 
 Con Docker y Compose activos, ejecutá el comando desde la raíz del proyecto.

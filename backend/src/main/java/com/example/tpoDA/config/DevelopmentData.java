@@ -22,7 +22,6 @@ import java.time.LocalTime;
 @RequiredArgsConstructor
 public class DevelopmentData implements ApplicationRunner {
 
-    private static final String DEMO_PASSWORD = "Demo-AuctionPro-2026";
     private static final String DEMO_BUYER = "comprador@auctionpro.test";
 
     private final EntityManager em;
@@ -32,6 +31,12 @@ public class DevelopmentData implements ApplicationRunner {
 
     @Value("${app.demo.enabled:false}")
     private boolean demoEnabled;
+
+    @Value("${app.demo.buyer-password}")
+    private String demoBuyerPassword;
+
+    @Value("${app.demo.operator-password}")
+    private String demoOperatorPassword;
 
     @Value("${app.admin.email:}")
     private String adminEmail;
@@ -54,7 +59,7 @@ public class DevelopmentData implements ApplicationRunner {
         }
 
         if (demoEnabled) {
-            User operator = provisionAdmin("rematador@auctionpro.test", DEMO_PASSWORD, verifier);
+            User operator = provisionAdmin("rematador@auctionpro.test", demoOperatorPassword, verifier);
             if (users.findByEmail(DEMO_BUYER).isEmpty()) {
                 seedDemo(operator, verifier);
             }
@@ -81,7 +86,7 @@ public class DevelopmentData implements ApplicationRunner {
     }
 
     private void seedDemo(User operator, Employee verifier) {
-        User buyer = createAccount(DEMO_BUYER, DEMO_PASSWORD, "Comprador de prueba", "DEMO-COMPRADOR", verifier, false);
+        User buyer = createAccount(DEMO_BUYER, demoBuyerPassword, "Comprador de prueba", "DEMO-COMPRADOR", verifier, false);
         persist(PaymentMethod.builder().user(buyer).tipo(PaymentMethodTipo.CHEQUE_CERTIFICADO)
             .montoGarantizado(BigDecimal.valueOf(120)).moneda("ARS")
             .verificado(true).estado("VERIFICADO").build());
