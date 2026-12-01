@@ -10,7 +10,7 @@ Plataforma de subastas experimental para explorar catálogos, publicar piezas y 
 
 La [configuración de Railway](.railway/railway.ts) define la web, la API privada y MySQL con almacenamiento persistente. Vinculá la rama `railway-demo` a un proyecto nuevo de Railway con `railway link` y habilitá el acceso de Railway a este repositorio de GitHub.
 
-En el entorno de Railway, creá las variables compartidas `JWT_SECRET`, `DEMO_BUYER_PASSWORD` y `DEMO_OPERATOR_PASSWORD`. Generá un valor distinto para cada una con `openssl rand -hex 32`. Desde la raíz del repositorio, instalá el SDK con `npm install --no-save --package-lock=false railway`, revisá el plan con `railway config plan` y aplicalo con `railway config apply`. Generá el dominio público con `railway domain --service web --port 8080`.
+En el entorno de Railway, creá las variables compartidas `JWT_SECRET`, `DEMO_BUYER_PASSWORD` y `DEMO_OPERATOR_PASSWORD`. Generá un valor distinto para cada una con `openssl rand -hex 32`. Desde la raíz del repositorio, usá Node.js 22 o posterior e instalá el SDK con `npm install --no-save --package-lock=false railway@^3`. Revisá el plan con `railway config plan` y aplicalo con `railway config apply`. Generá el dominio público con `railway domain --service web --port 8080`.
 
 El catálogo de muestra se puede explorar sin iniciar sesión. Para probar las pujas y la administración, usá las cuentas `comprador@auctionpro.test` y `rematador@auctionpro.test` con las contraseñas configuradas para la demo. En este despliegue, el registro y la recuperación de contraseñas están deshabilitados.
 
